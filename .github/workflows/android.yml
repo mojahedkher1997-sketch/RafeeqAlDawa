@@ -1,11 +1,9 @@
-name: Build Rafeeq AlDawa APK
+name: Build Rafeeq AlDawa V2 APK
 
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'RafeeqAlDawaAndroid_Project.zip'
-      - '.github/workflows/android.yml'
+    branches: [ main ]
 
 jobs:
   build:
@@ -21,16 +19,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Extract project and build APK
-        run: |
-          mkdir -p project
-          unzip -q RafeeqAlDawaAndroid_Project.zip -d project
-          cd project/RafeeqAlDawaAndroid
-          gradle assembleDebug
+      - name: Build APK
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: RafeeqAlDawa-APK
-          path: project/RafeeqAlDawaAndroid/app/build/outputs/apk/debug/*.apk
-
+          name: RafeeqAlDawa-V2-APK
+          path: app/build/outputs/apk/debug/*.apk
