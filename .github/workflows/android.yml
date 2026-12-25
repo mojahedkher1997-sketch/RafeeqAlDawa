@@ -21,10 +21,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Extract project
+      -       - name: Extract project
         run: |
           mkdir project
           unzip -q RafeeqAlDawaAndroid_Project.zip -d project
+          echo "Project contents:"
+          find project -maxdepth 5 -type f | head -100
 
       - name: Build APK
         run: |
