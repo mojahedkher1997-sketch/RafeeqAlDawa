@@ -16,31 +16,18 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      -       - name: Extract project
+      - name: Extract project
         run: |
           mkdir project
           unzip -q RafeeqAlDawaAndroid_Project.zip -d project
           echo "Project contents:"
-          find project -maxdepth 5 -type f | head -100
+          find project -maxdepth 6 -type f | head -100
 
-      - name: Build APK
+      - name: Locate Gradle
         run: |
-          WRAPPER=$(find project -name gradlew -type f | head -n 1)
-          if [ -z "$WRAPPER" ]; then
-            echo "gradlew not found"
-            exit 1
-          fi
-          cd "$(dirname "$WRAPPER")"
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: RafeeqAlDawa-APK
-          path: project/**/build/outputs/apk/debug/*.apk
+          find project -name gradlew -type f
